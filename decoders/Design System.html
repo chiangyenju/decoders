@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Decoders — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #15121B; font-family: 'Geist', system-ui, sans-serif; }
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  button { font-family: inherit; }
+  input::placeholder { color: currentColor; opacity: 0.35; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="frames/ios-frame.jsx"></script>
+<script type="text/babel" src="design-system/tokens.jsx"></script>
+<script type="text/babel" src="design-system/components.jsx"></script>
+<script type="text/babel" src="design-system/theme-sheet.jsx"></script>
+<script type="text/babel" src="design-system/screens.jsx"></script>
+
+<script type="text/babel">
+
+function App() {
+  const t = THEMES.dusk;
+  const dark = true;
+
+  return (
+    <div style={{ minHeight: '100vh', background: t.bg, color: t.ink }}>
+      {/* top bar */}
+      <div style={{
+        padding: '40px 48px 28px', display: 'flex', justifyContent: 'space-between',
+        alignItems: 'flex-end', borderBottom: `1px solid ${t.hair}`,
+      }}>
+        <div>
+          <div style={{ fontFamily: TYPE.mono, fontSize: 10, color: t.inkMute, letterSpacing: 2, textTransform: 'uppercase' }}>
+            Decoders iOS · Design System · v0.1
+          </div>
+          <div style={{ fontFamily: TYPE.display, fontSize: 56, color: t.ink, letterSpacing: -1, marginTop: 8, lineHeight: 1 }}>
+            Dusk. <span style={{ fontStyle: 'italic', color: t.inkSoft }}>Ink · Plum · Ember.</span>
+          </div>
+        </div>
+        <div style={{ fontFamily: TYPE.mono, fontSize: 10, color: t.inkMute, textAlign: 'right', lineHeight: 1.8 }}>
+          Expo · React Native<br/>
+          Realtime multiplayer<br/>
+          Original IP
+        </div>
+      </div>
+
+      {/* theme sheet */}
+      <ThemeSheet theme={t} />
+
+      {/* device mockups */}
+      <div style={{
+        padding: '72px 40px 96px', background: '#0C0A11',
+        borderTop: `1px solid ${t.hair}`,
+      }}>
+        <div style={{ maxWidth: 1400, margin: '0 auto' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 56 }}>
+            <div>
+              <div style={{ fontFamily: TYPE.mono, fontSize: 10, color: t.inkMute, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 12 }}>
+                In context · 5 key screens
+              </div>
+              <div style={{ fontFamily: TYPE.display, fontSize: 52, color: t.ink, letterSpacing: -0.9, lineHeight: 1 }}>
+                In the <span style={{ fontStyle: 'italic', color: t.teamA }}>hand.</span>
+              </div>
+            </div>
+            <div style={{ fontFamily: TYPE.mono, fontSize: 11, color: t.inkMute, maxWidth: 280, lineHeight: 1.6 }}>
+              Home · Lobby · Role reveal · Grid (Codenames-style) · Code (Decrypto encryptor)
+            </div>
+          </div>
+
+          <div style={{
+            display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(402px, 402px))',
+            gap: 48, justifyContent: 'center',
+          }}>
+            {[
+              { name: 'Home', el: <ScreenHome t={t} dark={dark} /> },
+              { name: 'Lobby', el: <ScreenLobby t={t} dark={dark} /> },
+              { name: 'Role reveal', el: <ScreenReveal t={t} dark={dark} /> },
+              { name: 'Grid · in play', el: <ScreenGrid t={t} dark={dark} /> },
+              { name: 'Code · encryptor', el: <ScreenCode t={t} dark={dark} /> },
+            ].map(({ name, el }, i) => (
+              <div key={i} data-screen-label={`${String(i+1).padStart(2,'0')} ${name}`}>
+                <div style={{ fontFamily: TYPE.mono, fontSize: 10, color: t.inkMute, letterSpacing: 1.5, textTransform: 'uppercase', marginBottom: 18, display: 'flex', gap: 10 }}>
+                  <span>{String(i+1).padStart(2,'0')}</span>
+                  <span style={{ color: t.ink }}>{name}</span>
+                </div>
+                <IOSDevice dark={dark}>{el}</IOSDevice>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Notes */}
+      <div style={{ padding: '72px 48px', background: t.bg, borderTop: `1px solid ${t.hair}` }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+          <div style={{ fontFamily: TYPE.mono, fontSize: 10, color: t.inkMute, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 18 }}>
+            Repo · next steps
+          </div>
+          <div style={{ fontFamily: TYPE.display, fontSize: 40, color: t.ink, letterSpacing: -0.6, lineHeight: 1.1, marginBottom: 40, maxWidth: 820 }}>
+            Original reinterpretations. <span style={{ fontStyle: 'italic', color: t.inkSoft }}>No branded assets, no trademarked names, no proprietary word lists.</span>
+          </div>
+          <div style={{
+            display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48,
+          }}>
+            <div>
+              <div style={{ fontFamily: TYPE.mono, fontSize: 10, color: t.inkMute, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>Repo shape (suggested)</div>
+              <pre style={{ fontFamily: TYPE.mono, fontSize: 12, color: t.ink, background: t.surface, padding: 22, borderRadius: 12, border: `1px solid ${t.hair}`, lineHeight: 1.6, margin: 0 }}>
+{`decoders/
+├─ app/                  # expo router
+│  ├─ (auth)/
+│  ├─ (lobby)/
+│  └─ (game)/
+├─ src/
+│  ├─ design/            # tokens, theme, primitives
+│  │  ├─ tokens.ts
+│  │  ├─ theme.ts        # Dusk
+│  │  └─ primitives/     # Circle, Square, Triangle, ...
+│  ├─ ui/                # WordTile, CodeDigit, Pill, PlayerChip
+│  ├─ games/
+│  │  ├─ grid/           # codenames-like
+│  │  └─ code/           # decrypto-like
+│  ├─ realtime/          # socket + presence
+│  └─ store/             # zustand or similar
+├─ server/               # Colyseus or raw ws + redis
+└─ shared/               # game logic, types, schemas`}
+              </pre>
+            </div>
+            <div>
+              <div style={{ fontFamily: TYPE.mono, fontSize: 10, color: t.inkMute, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>Next steps</div>
+              <ol style={{ paddingLeft: 20, margin: 0, fontFamily: TYPE.ui, fontSize: 14, color: t.inkSoft, lineHeight: 1.9 }}>
+                <li>Port <code style={{ fontFamily: TYPE.mono, color: t.ink, fontSize: 12 }}>tokens.jsx</code> → TS for Expo</li>
+                <li>Scaffold Expo Router app + expo-haptics</li>
+                <li>Stand up realtime server (Colyseus recommended)</li>
+                <li>Build primitives as native SVGs (react-native-svg)</li>
+                <li>Write your own word lists — public domain</li>
+                <li>Wire presence, turn state, room codes</li>
+              </ol>
+              <div style={{ marginTop: 32, fontFamily: TYPE.mono, fontSize: 10, color: t.inkMute, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 10 }}>Accessibility</div>
+              <div style={{ fontFamily: TYPE.ui, fontSize: 14, color: t.inkSoft, lineHeight: 1.6 }}>
+                Team identity is carried by <span style={{ color: t.ink }}>color + shape + position</span>. Circle = Team A, square = Team B. Works without color.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
